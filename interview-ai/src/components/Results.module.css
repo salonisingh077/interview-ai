@@ -1,0 +1,82 @@
+.wrap { min-height: 100vh; display: flex; flex-direction: column; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; }
+.logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+.logo span { color: var(--accent); }
+.navLink { background: none; border: 1px solid var(--border2); color: var(--muted); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: all 0.15s; }
+.navLink:hover { color: var(--text); border-color: var(--text); }
+.inner { max-width: 720px; margin: 0 auto; width: 100%; padding: 2rem; }
+.top { text-align: center; padding: 2rem 0; }
+.top h2 { font-size: 2.2rem; font-weight: 800; }
+.top p { color: var(--muted); margin-top: 6px; }
+.scoreRing { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--accent); background: rgba(124,109,250,0.1); margin: 1.5rem auto; }
+.bigNum { font-size: 2.5rem; font-weight: 800; font-family: 'Syne', sans-serif; color: var(--accent2); }
+.scoreLabel { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+.grade { color: var(--muted); font-size: 1rem; margin-bottom: 2rem; }
+
+.proctorSummary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.proctorTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.proctorStats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 12px;
+}
+.proctorStat {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-align: center;
+  flex: 1;
+}
+.proctorNum {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  color: var(--amber);
+}
+.proctorLabel {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.proctorVerdict {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-align: center;
+}
+.pass { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+.warn { background: rgba(245,158,11,0.1); color: #f59e0b; border: 1px solid rgba(245,158,11,0.2); }
+.fail { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+
+.list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 2rem; }
+.item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.5rem; }
+.itemHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 8px; }
+.itemQ { font-size: 0.9rem; color: var(--text); line-height: 1.5; flex: 1; }
+.itemScore { font-size: 1.1rem; font-weight: 700; font-family: 'Syne', sans-serif; white-space: nowrap; }
+.high { color: #22c55e; }
+.mid { color: #f59e0b; }
+.low { color: #ef4444; }
+.itemFeedback { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.barWrap { margin-top: 10px; background: var(--surface2); border-radius: 4px; height: 4px; overflow: hidden; }
+.barFill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; padding-bottom: 3rem; }
+.btnPrimary { background: var(--accent); color: white; border: none; padding: 14px 32px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 500; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+.btnPrimary:hover { background: var(--accent2); transform: translateY(-2px); }
+.btnGhost { background: none; border: 1px solid var(--border2); color: var(--muted); padding: 14px 28px; border-radius: 12px; cursor: pointer; font-size: 1rem; transition: all 0.15s; }
+.btnGhost:hover { border-color: var(--text); color: var(--text); }
