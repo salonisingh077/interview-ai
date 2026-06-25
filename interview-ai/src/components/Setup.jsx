@@ -17,41 +17,54 @@ export default function Setup({ onStart, onBack }) {
   };
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-theme="dark">
       <nav className={styles.nav}>
-        <div className={styles.logo} onClick={onBack}><span>Interview</span>AI</div>
+        <div className={styles.logo} onClick={onBack}>interview<span className={styles.logoAccent}>_ai</span></div>
       </nav>
+
       <div className={styles.center}>
         <div className={styles.card}>
-          <div className={styles.header}>
-            <h2>Configure Your Interview</h2>
-            <p>Select your role and difficulty to begin</p>
+          <div className={styles.cardHeader}>
+            <span className={styles.dotRed}></span>
+            <span className={styles.dotAmber}></span>
+            <span className={styles.dotGreen}></span>
+            <span className={styles.fileName}>config.json</span>
           </div>
-          <div className={styles.sectionLabel}>Select Role</div>
-          <div className={styles.chips}>
-            {ROLES.map(r => (
-              <button key={r} className={`${styles.chip} ${role === r ? styles.selected : ''}`} onClick={() => setRole(r)}>{r}</button>
-            ))}
+
+          <div className={styles.body}>
+            <div className={styles.fieldLabel}>"role":</div>
+            <div className={styles.chips}>
+              {ROLES.map(r => (
+                <button key={r} className={`${styles.chip} ${role === r ? styles.selected : ''}`} onClick={() => setRole(r)}>{r}</button>
+              ))}
+            </div>
+
+            <div className={styles.fieldLabel}>"difficulty":</div>
+            <div className={styles.diffRow}>
+              {[
+                { val: 'junior', label: 'junior', sub: '0-2y' },
+                { val: 'mid', label: 'mid', sub: '2-5y' },
+                { val: 'senior', label: 'senior', sub: '5y+' },
+              ].map(d => (
+                <button key={d.val} className={`${styles.diffChip} ${difficulty === d.val ? styles.diffSelected : ''}`} onClick={() => setDifficulty(d.val)}>
+                  <span className={styles.diffLabel}>{d.label}</span>
+                  <span className={styles.diffSub}>{d.sub}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className={styles.fieldLabel}>"question_count":</div>
+            <div className={styles.chips}>
+              {COUNTS.map(c => (
+                <button key={c} className={`${styles.chip} ${count === c ? styles.selected : ''}`} onClick={() => setCount(c)}>{c}</button>
+              ))}
+            </div>
           </div>
-          <div className={styles.sectionLabel}>Difficulty Level</div>
-          <div className={styles.diffGrid}>
-            {[{val:'junior',label:'Junior',sub:'0–2 years',color:'var(--green)'},{val:'mid',label:'Mid-Level',sub:'2–5 years',color:'var(--amber)'},{val:'senior',label:'Senior',sub:'5+ years',color:'var(--red)'}].map(d => (
-              <button key={d.val} className={`${styles.diffChip} ${difficulty === d.val ? styles[d.val] : ''}`} onClick={() => setDifficulty(d.val)}>
-                <div className={styles.diffLabel} style={{color: difficulty===d.val ? d.color : 'var(--muted)'}}>{d.label}</div>
-                <div className={styles.diffSub}>{d.sub}</div>
-              </button>
-            ))}
-          </div>
-          <div className={styles.sectionLabel}>Number of Questions</div>
-          <div className={styles.chips}>
-            {COUNTS.map(c => (
-              <button key={c} className={`${styles.chip} ${count === c ? styles.selected : ''}`} onClick={() => setCount(c)}>{c} questions</button>
-            ))}
-          </div>
+
           <div className={styles.footer}>
-            <button className={styles.btnGhost} onClick={onBack}>← Back</button>
+            <button className={styles.btnGhost} onClick={onBack}>&larr; back</button>
             <button className={styles.btnStart} onClick={handleStart} disabled={loading}>
-              {loading ? 'Generating questions...' : 'Begin Interview →'}
+              {loading ? 'generating...' : '[ run session ]'}
             </button>
           </div>
         </div>

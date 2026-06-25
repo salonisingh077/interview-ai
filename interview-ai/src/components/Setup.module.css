@@ -1,28 +1,139 @@
-.wrap { min-height: 100vh; display: flex; flex-direction: column; }
-.nav { display: flex; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid var(--border); }
-.logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; cursor: pointer; }
-.logo span { color: var(--accent); }
-.center { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; max-width: 640px; width: 100%; }
-.header { margin-bottom: 2rem; }
-.header h2 { font-size: 1.8rem; font-weight: 700; }
-.header p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
-.sectionLabel { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Syne', sans-serif; margin-bottom: 12px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
-.chip { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2); color: var(--muted); font-size: 0.9rem; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.wrap {
+  --bg: #0B0D0E;
+  --surface: #111416;
+  --surface2: #161A1D;
+  --border: #21262A;
+  --border2: #2E353A;
+  --text: #E4E8EA;
+  --muted: #7C8589;
+  --accent: #3DA9FC;
+  --accent-text: #06141F;
+  --green: #3FCF8E;
+  --amber: #E0A100;
+  --red: #E0544C;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  padding: 1.3rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text);
+}
+.logoAccent { color: var(--accent); }
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.dotRed, .dotAmber, .dotGreen { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dotRed { background: var(--red); }
+.dotAmber { background: var(--amber); }
+.dotGreen { background: var(--green); }
+.fileName {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.body { padding: 1.6rem 1.8rem; }
+.fieldLabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin: 1.4rem 0 0.8rem;
+}
+.fieldLabel:first-child { margin-top: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 9px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
 .chip:hover { border-color: var(--accent); color: var(--text); }
-.chip.selected { background: rgba(124,109,250,0.15); border-color: var(--accent); color: var(--accent2); font-weight: 500; }
-.diffGrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 2rem; }
-.diffChip { padding: 14px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2); text-align: center; cursor: pointer; transition: all 0.15s; }
-.diffChip:hover { transform: translateY(-1px); }
-.junior { border-color: var(--green) !important; background: rgba(34,197,94,0.1) !important; border-width: 2px; }
-.mid { border-color: var(--amber) !important; background: rgba(245,158,11,0.1) !important; border-width: 2px; }
-.senior { border-color: var(--red) !important; background: rgba(239,68,68,0.1) !important; border-width: 2px; }
-.diffLabel { font-size: 0.85rem; font-weight: 500; font-family: 'Syne', sans-serif; }
-.diffSub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid var(--border); }
-.btnGhost { background: none; border: 1px solid var(--border2); color: var(--muted); padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; transition: all 0.15s; }
-.btnGhost:hover { border-color: var(--text); color: var(--text); }
-.btnStart { background: var(--accent); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 500; cursor: pointer; font-family: 'Syne', sans-serif; transition: all 0.2s; }
-.btnStart:hover:not(:disabled) { background: var(--accent2); }
+.chip.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.diffRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.diffChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  cursor: pointer;
+}
+.diffChip:hover { border-color: var(--accent); }
+.diffLabel { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--text); }
+.diffSub { font-size: 0.7rem; color: var(--muted); }
+.diffSelected { border-color: var(--accent); background: var(--surface); box-shadow: inset 0 0 0 1px var(--accent); }
+.diffSelected .diffLabel { color: var(--accent); }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.8rem;
+  border-top: 1px solid var(--border);
+}
+.btnGhost {
+  background: none;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 11px 18px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.btnGhost:hover { color: var(--text); border-color: var(--text); }
+.btnStart {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btnStart:hover:not(:disabled) { opacity: 0.85; }
 .btnStart:disabled { opacity: 0.4; cursor: not-allowed; }
