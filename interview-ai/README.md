@@ -1,24 +1,27 @@
-# Interview AI 🤖
+# Interview AI
 
-An AI-powered mock interview app built with React + Claude API.
+A mock interview tool I built to practice technical interviews — 
+it asks you questions, listens to your answers, and tells you 
+how you did.
 
-## Setup
+## Live Demo
+https://interview-ai-flax-eight.vercel.app
 
-1. Install dependencies:
-   npm install
+## Backend
+https://github.com/salonisingh077/interview-ai-backend
 
-2. Add your API key in `.env`:
-   REACT_APP_ANTHROPIC_API_KEY=your_api_key_here
+## What it does
+- Pick a role (Frontend, Backend, etc.) and difficulty level
+- Get AI-generated questions for that role
+- Answer by typing or speaking out loud
+- Get a score and feedback on your answer
+- Webcam and tab-switch monitoring during the session
+- All sessions saved to a database
 
-3. Start the app:
-   npm start
+## Built with
+React.js, Node.js, Express, MongoDB, Groq API, Vercel, Render
 
-4. Open http://localhost:3000
-
-## Features
-- 6 roles, 3 difficulty levels
-- AI-generated questions via Claude
-- Voice input (Chrome/Edge)
-- Text-to-speech question reading
-- Per-answer AI scoring & feedback
-- Interview history saved locally
+## Run locally
+1. Clone both repos (frontend + backend)
+2. Add your Groq API key and MongoDB URI to backend `.env`
+3. Run `npm install` and `npm start` in both folders
